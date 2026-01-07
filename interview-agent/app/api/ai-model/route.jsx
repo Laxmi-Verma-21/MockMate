@@ -30,7 +30,7 @@ export async function POST(req) {
     try {
       // 🧪 Primary model call
       completion = await openai.chat.completions.create({
-        model: 'mistralai/mistral-small-3.2-24b-instruct-2506:free',
+        model: 'mistralai/mistral-7b-instruct',
         messages: [{ role: 'user', content: FINAL_PROMPT }],
       });
     } catch (modelError) {

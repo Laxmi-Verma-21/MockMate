@@ -170,9 +170,18 @@ Be friendly, give short feedback, and wrap up positively.
       const finalContent = match[0];
       console.log(" Final Feedback:", finalContent);
 
+      console.log("🔍 Payload:", {
+  userName: interviewInfo?.userName,
+  userEmail: interviewInfo?.userEmail,
+  interview_id,
+  feedback: JSON.parse(finalContent),
+  recommended: false
+});
+
+
       //  Supabase insert happens here, where finalContent is defined
       const { data: insertedData, error } = await supabase
-        .from('interview-feedback')
+        .from('interview_feedback')
         .insert([
           { 
             userName: interviewInfo?.userName,
